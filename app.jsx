@@ -1,35 +1,211 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import {
-  Calendar,
-  Clock,
-  Search,
-  Printer,
-  Download,
-  BookOpen,
-  Users,
-  Briefcase,
-  Coffee,
-  Sparkles,
-  CheckCircle2,
-  X,
-  Filter,
-  GraduationCap,
-  Award,
-  Layers,
-  ChevronRight,
-  Info,
-  Bell,
-  Edit3,
-  Check,
-  TrendingUp,
-  Sun
-} from 'lucide-react';
+
+// ============================================================================
+// SELF-CONTAINED SVG ICONS (ZERO EXTERNAL PACKAGE DEPENDENCIES FOR STACKBLITZ)
+// ============================================================================
+
+const Icon = ({ children, className = 'w-4 h-4' }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    {children}
+  </svg>
+);
+
+const CalendarIcon = ({ className }) => (
+  <Icon className={className}>
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+    <line x1="16" y1="2" x2="16" y2="6" />
+    <line x1="8" y1="2" x2="8" y2="6" />
+    <line x1="3" y1="10" x2="21" y2="10" />
+  </Icon>
+);
+
+const ClockIcon = ({ className }) => (
+  <Icon className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="12 6 12 12 16 14" />
+  </Icon>
+);
+
+const SearchIcon = ({ className }) => (
+  <Icon className={className}>
+    <circle cx="11" cy="11" r="8" />
+    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+  </Icon>
+);
+
+const PrinterIcon = ({ className }) => (
+  <Icon className={className}>
+    <polyline points="6 9 6 2 18 2 18 9" />
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+    <rect x="6" y="14" width="12" height="8" />
+  </Icon>
+);
+
+const DownloadIcon = ({ className }) => (
+  <Icon className={className}>
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <polyline points="7 10 12 15 17 10" />
+    <line x1="12" y1="15" x2="12" y2="3" />
+  </Icon>
+);
+
+const BookOpenIcon = ({ className }) => (
+  <Icon className={className}>
+    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+  </Icon>
+);
+
+const UsersIcon = ({ className }) => (
+  <Icon className={className}>
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </Icon>
+);
+
+const BriefcaseIcon = ({ className }) => (
+  <Icon className={className}>
+    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  </Icon>
+);
+
+const CoffeeIcon = ({ className }) => (
+  <Icon className={className}>
+    <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+    <line x1="6" y1="1" x2="6" y2="4" />
+    <line x1="10" y1="1" x2="10" y2="4" />
+    <line x1="14" y1="1" x2="14" y2="4" />
+  </Icon>
+);
+
+const SparklesIcon = ({ className }) => (
+  <Icon className={className}>
+    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+  </Icon>
+);
+
+const CheckCircleIcon = ({ className }) => (
+  <Icon className={className}>
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+    <polyline points="22 4 12 14.01 9 11.01" />
+  </Icon>
+);
+
+const XIcon = ({ className }) => (
+  <Icon className={className}>
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </Icon>
+);
+
+const FilterIcon = ({ className }) => (
+  <Icon className={className}>
+    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+  </Icon>
+);
+
+const GraduationCapIcon = ({ className }) => (
+  <Icon className={className}>
+    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+  </Icon>
+);
+
+const AwardIcon = ({ className }) => (
+  <Icon className={className}>
+    <circle cx="12" cy="8" r="7" />
+    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+  </Icon>
+);
+
+const LayersIcon = ({ className }) => (
+  <Icon className={className}>
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 17 12 22 22 17" />
+    <polyline points="2 12 12 17 22 12" />
+  </Icon>
+);
+
+const ChevronRightIcon = ({ className }) => (
+  <Icon className={className}>
+    <polyline points="9 18 15 12 9 6" />
+  </Icon>
+);
+
+const InfoIcon = ({ className }) => (
+  <Icon className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <line x1="12" y1="16" x2="12" y2="12" />
+    <line x1="12" y1="8" x2="12.01" y2="8" />
+  </Icon>
+);
+
+const BellIcon = ({ className }) => (
+  <Icon className={className}>
+    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+  </Icon>
+);
+
+const EditIcon = ({ className }) => (
+  <Icon className={className}>
+    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+  </Icon>
+);
+
+const CheckIcon = ({ className }) => (
+  <Icon className={className}>
+    <polyline points="20 6 9 17 4 12" />
+  </Icon>
+);
+
+const TrendingUpIcon = ({ className }) => (
+  <Icon className={className}>
+    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+    <polyline points="17 6 23 6 23 12" />
+  </Icon>
+);
+
+const SunIcon = ({ className }) => (
+  <Icon className={className}>
+    <circle cx="12" cy="12" r="5" />
+    <line x1="12" y1="1" x2="12" y2="3" />
+    <line x1="12" y1="21" x2="12" y2="23" />
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+    <line x1="1" y1="12" x2="3" y2="12" />
+    <line x1="21" y1="12" x2="23" y2="12" />
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+  </Icon>
+);
 
 // ============================================================================
 // STRUCTURED TIMETABLE DATA (EXACT REFERENCE SCHEDULE)
 // ============================================================================
 
-const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const DAYS = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
 
 const SHORT_DAYS = {
   Monday: 'Mon',
@@ -37,32 +213,112 @@ const SHORT_DAYS = {
   Wednesday: 'Wed',
   Thursday: 'Thu',
   Friday: 'Fri',
-  Saturday: 'Sat'
+  Saturday: 'Sat',
 };
 
 const TIME_SLOTS = [
-  { id: 'slot-1', label: '09:40 AM – 10:40 AM', shortLabel: '09:40 – 10:40', period: 1, type: 'class' },
-  { id: 'slot-2', label: '10:40 AM – 11:40 AM', shortLabel: '10:40 – 11:40', period: 2, type: 'class' },
-  { id: 'recess-1', label: '11:40 AM – 11:50 AM', shortLabel: '11:40 – 11:50', title: 'Short Recess', duration: '10 Mins', type: 'recess' },
-  { id: 'slot-3', label: '11:50 AM – 12:50 PM', shortLabel: '11:50 – 12:50', period: 3, type: 'class' },
-  { id: 'slot-4', label: '12:50 PM – 01:50 PM', shortLabel: '12:50 – 01:50', period: 4, type: 'class' },
-  { id: 'recess-2', label: '01:50 PM – 02:30 PM', shortLabel: '01:50 – 02:30', title: 'Long Recess', duration: '40 Mins', type: 'recess' },
-  { id: 'slot-5', label: '02:30 PM – 03:30 PM', shortLabel: '02:30 – 03:30', period: 5, type: 'class' },
-  { id: 'slot-6', label: '03:30 PM – 04:30 PM', shortLabel: '03:30 – 04:30', period: 6, type: 'class' },
-  { id: 'slot-7', label: '04:30 PM – 05:30 PM', shortLabel: '04:30 – 05:30', period: 7, type: 'class' }
+  {
+    id: 'slot-1',
+    label: '09:40 AM – 10:40 AM',
+    shortLabel: '09:40 – 10:40',
+    period: 1,
+    type: 'class',
+  },
+  {
+    id: 'slot-2',
+    label: '10:40 AM – 11:40 AM',
+    shortLabel: '10:40 – 11:40',
+    period: 2,
+    type: 'class',
+  },
+  {
+    id: 'recess-1',
+    label: '11:40 AM – 11:50 AM',
+    shortLabel: '11:40 – 11:50',
+    title: 'Short Recess',
+    duration: '10 Mins',
+    type: 'recess',
+  },
+  {
+    id: 'slot-3',
+    label: '11:50 AM – 12:50 PM',
+    shortLabel: '11:50 – 12:50',
+    period: 3,
+    type: 'class',
+  },
+  {
+    id: 'slot-4',
+    label: '12:50 PM – 01:50 PM',
+    shortLabel: '12:50 – 01:50',
+    period: 4,
+    type: 'class',
+  },
+  {
+    id: 'recess-2',
+    label: '01:50 PM – 02:30 PM',
+    shortLabel: '01:50 – 02:30',
+    title: 'Long Recess',
+    duration: '40 Mins',
+    type: 'recess',
+  },
+  {
+    id: 'slot-5',
+    label: '02:30 PM – 03:30 PM',
+    shortLabel: '02:30 – 03:30',
+    period: 5,
+    type: 'class',
+  },
+  {
+    id: 'slot-6',
+    label: '03:30 PM – 04:30 PM',
+    shortLabel: '03:30 – 04:30',
+    period: 6,
+    type: 'class',
+  },
+  {
+    id: 'slot-7',
+    label: '04:30 PM – 05:30 PM',
+    shortLabel: '04:30 – 05:30',
+    period: 7,
+    type: 'class',
+  },
 ];
 
 const FACULTY_DIRECTORY = [
-  { code: 'PSP', role: 'Core & Elective Faculty', subjects: ['MBL659', 'MBL664'] },
+  {
+    code: 'PSP',
+    role: 'Core & Elective Faculty',
+    subjects: ['MBL659', 'MBL664'],
+  },
   { code: 'SRP', role: 'Core Course Faculty', subjects: ['MBL658'] },
   { code: 'HSD', role: 'Specialization Faculty', subjects: ['MBL617'] },
-  { code: 'VSS', role: 'Finance & Modeling Faculty', subjects: ['MBL612', 'Financial Modeling'] },
-  { code: 'VRP', role: 'Core & Specialization Faculty', subjects: ['MBL657', 'MBL618'] },
-  { code: 'ASB', role: 'Core & Elective Faculty', subjects: ['MBL659', 'MBL661', 'MBL664'] },
-  { code: 'KDG', role: 'Core & Specialization Faculty', subjects: ['MBL657', 'MBL619'] },
-  { code: 'SYM', role: 'Specialization Faculty', subjects: ['MBL619', 'MBL614'] },
+  {
+    code: 'VSS',
+    role: 'Finance & Modeling Faculty',
+    subjects: ['MBL612', 'Financial Modeling'],
+  },
+  {
+    code: 'VRP',
+    role: 'Core & Specialization Faculty',
+    subjects: ['MBL657', 'MBL618'],
+  },
+  {
+    code: 'ASB',
+    role: 'Core & Elective Faculty',
+    subjects: ['MBL659', 'MBL661', 'MBL664'],
+  },
+  {
+    code: 'KDG',
+    role: 'Core & Specialization Faculty',
+    subjects: ['MBL657', 'MBL619'],
+  },
+  {
+    code: 'SYM',
+    role: 'Specialization Faculty',
+    subjects: ['MBL619', 'MBL614'],
+  },
   { code: 'VSG', role: 'Core Course Faculty', subjects: ['MBL660'] },
-  { code: 'PSJ', role: 'Core Course Faculty', subjects: ['MBL661'] }
+  { code: 'PSJ', role: 'Core Course Faculty', subjects: ['MBL661'] },
 ];
 
 const SUBJECT_CATALOG = [
@@ -70,14 +326,26 @@ const SUBJECT_CATALOG = [
   { code: 'MBL614', category: 'Specialization / Parallel', faculty: ['SYM'] },
   { code: 'MBL617', category: 'Specialization / Parallel', faculty: ['HSD'] },
   { code: 'MBL618', category: 'Specialization / Parallel', faculty: ['VRP'] },
-  { code: 'MBL619', category: 'Specialization / Parallel', faculty: ['SYM', 'KDG'] },
+  {
+    code: 'MBL619',
+    category: 'Specialization / Parallel',
+    faculty: ['SYM', 'KDG'],
+  },
   { code: 'MBL657', category: 'Core Lecture', faculty: ['VRP', 'KDG'] },
   { code: 'MBL658', category: 'Core Lecture', faculty: ['SRP'] },
   { code: 'MBL659', category: 'Core Lecture', faculty: ['PSP', 'ASB'] },
   { code: 'MBL660', category: 'Core Lecture', faculty: ['VSG'] },
   { code: 'MBL661', category: 'Core Lecture', faculty: ['PSJ', 'ASB'] },
-  { code: 'MBL664', category: 'Specialization / Parallel', faculty: ['PSP', 'ASB'] },
-  { code: 'Financial Modeling', category: 'Applied Lab / Workshop', faculty: ['VSS'] }
+  {
+    code: 'MBL664',
+    category: 'Specialization / Parallel',
+    faculty: ['PSP', 'ASB'],
+  },
+  {
+    code: 'Financial Modeling',
+    category: 'Applied Lab / Workshop',
+    faculty: ['VSS'],
+  },
 ];
 
 /**
@@ -95,7 +363,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL659',
       displaySub: 'PSP',
       timeRange: '09:40 AM – 10:40 AM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Tuesday: {
       id: 'tue-1',
@@ -105,7 +373,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL657',
       displaySub: 'KDG',
       timeRange: '09:40 AM – 10:40 AM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Wednesday: {
       id: 'wed-1',
@@ -115,7 +383,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL660',
       displaySub: 'VSG',
       timeRange: '09:40 AM – 10:40 AM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Thursday: {
       id: 'thu-1',
@@ -125,7 +393,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL660',
       displaySub: 'VSG',
       timeRange: '09:40 AM – 10:40 AM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Friday: {
       id: 'fri-1',
@@ -135,7 +403,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL661',
       displaySub: 'PSJ',
       timeRange: '09:40 AM – 10:40 AM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Saturday: {
       id: 'sat-1-2',
@@ -146,8 +414,8 @@ const SCHEDULE_MATRIX = {
       displaySub: '09:40 AM – 11:40 AM',
       timeRange: '09:40 AM – 11:40 AM',
       duration: '2 Hours (Merged Session)',
-      rowSpan: 2
-    }
+      rowSpan: 2,
+    },
   },
   'slot-2': {
     Monday: {
@@ -158,7 +426,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL658',
       displaySub: 'SRP',
       timeRange: '10:40 AM – 11:40 AM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Tuesday: {
       id: 'tue-2',
@@ -166,12 +434,12 @@ const SCHEDULE_MATRIX = {
       code: 'MBL619 / MBL612',
       sessions: [
         { code: 'MBL619', faculty: 'SYM' },
-        { code: 'MBL612', faculty: 'VSS' }
+        { code: 'MBL612', faculty: 'VSS' },
       ],
       faculty: ['SYM', 'VSS'],
       displayTitle: 'MBL619 (SYM) / MBL612 (VSS)',
       timeRange: '10:40 AM – 11:40 AM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Wednesday: {
       id: 'wed-2',
@@ -181,7 +449,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL661',
       displaySub: 'PSJ',
       timeRange: '10:40 AM – 11:40 AM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Thursday: {
       id: 'thu-2',
@@ -189,12 +457,12 @@ const SCHEDULE_MATRIX = {
       code: 'MBL619 / MBL612',
       sessions: [
         { code: 'MBL619', faculty: 'SYM' },
-        { code: 'MBL612', faculty: 'VSS' }
+        { code: 'MBL612', faculty: 'VSS' },
       ],
       faculty: ['SYM', 'VSS'],
       displayTitle: 'MBL619 (SYM) / MBL612 (VSS)',
       timeRange: '10:40 AM – 11:40 AM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Friday: {
       id: 'fri-2',
@@ -204,12 +472,12 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL657',
       displaySub: 'VRP',
       timeRange: '10:40 AM – 11:40 AM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Saturday: {
       merged: true,
-      parentId: 'sat-1-2'
-    }
+      parentId: 'sat-1-2',
+    },
   },
   'slot-3': {
     Monday: {
@@ -218,12 +486,12 @@ const SCHEDULE_MATRIX = {
       code: 'MBL617 / MBL612',
       sessions: [
         { code: 'MBL617', faculty: 'HSD' },
-        { code: 'MBL612', faculty: 'VSS' }
+        { code: 'MBL612', faculty: 'VSS' },
       ],
       faculty: ['HSD', 'VSS'],
       displayTitle: 'MBL617 (HSD) / MBL612 (VSS)',
       timeRange: '11:50 AM – 12:50 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Tuesday: {
       id: 'tue-3',
@@ -231,12 +499,12 @@ const SCHEDULE_MATRIX = {
       code: 'MBL614 / MBL617',
       sessions: [
         { code: 'MBL614', faculty: 'SYM' },
-        { code: 'MBL617', faculty: 'HSD' }
+        { code: 'MBL617', faculty: 'HSD' },
       ],
       faculty: ['SYM', 'HSD'],
       displayTitle: 'MBL614 (SYM) / MBL617 (HSD)',
       timeRange: '11:50 AM – 12:50 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Wednesday: {
       id: 'wed-3',
@@ -244,12 +512,12 @@ const SCHEDULE_MATRIX = {
       code: 'MBL618 / MBL612',
       sessions: [
         { code: 'MBL618', faculty: 'VRP' },
-        { code: 'MBL612', faculty: 'VSS' }
+        { code: 'MBL612', faculty: 'VSS' },
       ],
       faculty: ['VRP', 'VSS'],
       displayTitle: 'MBL618 (VRP) / MBL612 (VSS)',
       timeRange: '11:50 AM – 12:50 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Thursday: {
       id: 'thu-3',
@@ -257,12 +525,12 @@ const SCHEDULE_MATRIX = {
       code: 'MBL614 / MBL618',
       sessions: [
         { code: 'MBL614', faculty: 'SYM' },
-        { code: 'MBL618', faculty: 'VRP' }
+        { code: 'MBL618', faculty: 'VRP' },
       ],
       faculty: ['SYM', 'VRP'],
       displayTitle: 'MBL614 (SYM) / MBL618 (VRP)',
       timeRange: '11:50 AM – 12:50 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Friday: {
       id: 'fri-3',
@@ -272,7 +540,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL661',
       displaySub: 'ASB',
       timeRange: '11:50 AM – 12:50 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Saturday: {
       id: 'sat-3-4',
@@ -283,8 +551,8 @@ const SCHEDULE_MATRIX = {
       displaySub: '11:50 AM – 01:50 PM',
       timeRange: '11:50 AM – 01:50 PM',
       duration: '2 Hours (Merged Session)',
-      rowSpan: 2
-    }
+      rowSpan: 2,
+    },
   },
   'slot-4': {
     Monday: {
@@ -293,12 +561,12 @@ const SCHEDULE_MATRIX = {
       code: 'MBL618 / MBL664',
       sessions: [
         { code: 'MBL618', faculty: 'VRP' },
-        { code: 'MBL664', faculty: 'PSP' }
+        { code: 'MBL664', faculty: 'PSP' },
       ],
       faculty: ['VRP', 'PSP'],
       displayTitle: 'MBL618 (VRP) / MBL664 (PSP)',
       timeRange: '12:50 PM – 01:50 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Tuesday: {
       id: 'tue-4',
@@ -306,12 +574,12 @@ const SCHEDULE_MATRIX = {
       code: 'MBL614 / MBL618',
       sessions: [
         { code: 'MBL614', faculty: 'SYM' },
-        { code: 'MBL618', faculty: 'VRP' }
+        { code: 'MBL618', faculty: 'VRP' },
       ],
       faculty: ['SYM', 'VRP'],
       displayTitle: 'MBL614 (SYM) / MBL618 (VRP)',
       timeRange: '12:50 PM – 01:50 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Wednesday: {
       id: 'wed-4',
@@ -319,12 +587,12 @@ const SCHEDULE_MATRIX = {
       code: 'MBL617 / MBL664',
       sessions: [
         { code: 'MBL617', faculty: 'HSD' },
-        { code: 'MBL664', faculty: 'ASB' }
+        { code: 'MBL664', faculty: 'ASB' },
       ],
       faculty: ['HSD', 'ASB'],
       displayTitle: 'MBL617 (HSD) / MBL664 (ASB)',
       timeRange: '12:50 PM – 01:50 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Thursday: {
       id: 'thu-4',
@@ -332,12 +600,12 @@ const SCHEDULE_MATRIX = {
       code: 'MBL614 / MBL619',
       sessions: [
         { code: 'MBL614', faculty: 'SYM' },
-        { code: 'MBL619', faculty: 'KDG' }
+        { code: 'MBL619', faculty: 'KDG' },
       ],
       faculty: ['SYM', 'KDG'],
       displayTitle: 'MBL614 (SYM) / MBL619 (KDG)',
       timeRange: '12:50 PM – 01:50 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Friday: {
       id: 'fri-4',
@@ -345,17 +613,17 @@ const SCHEDULE_MATRIX = {
       code: 'MBL617 / MBL664',
       sessions: [
         { code: 'MBL617', faculty: 'HSD' },
-        { code: 'MBL664', faculty: 'PSP' }
+        { code: 'MBL664', faculty: 'PSP' },
       ],
       faculty: ['HSD', 'PSP'],
       displayTitle: 'MBL617 (HSD) / MBL664 (PSP)',
       timeRange: '12:50 PM – 01:50 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Saturday: {
       merged: true,
-      parentId: 'sat-3-4'
-    }
+      parentId: 'sat-3-4',
+    },
   },
   'slot-5': {
     Monday: {
@@ -366,7 +634,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL659',
       displaySub: 'ASB',
       timeRange: '02:30 PM – 03:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Tuesday: {
       id: 'tue-5',
@@ -374,12 +642,12 @@ const SCHEDULE_MATRIX = {
       code: 'MBL619 / MBL664',
       sessions: [
         { code: 'MBL619', faculty: 'KDG' },
-        { code: 'MBL664', faculty: 'ASB' }
+        { code: 'MBL664', faculty: 'ASB' },
       ],
       faculty: ['KDG', 'ASB'],
       displayTitle: 'MBL619 (KDG) / MBL664 (ASB)',
       timeRange: '02:30 PM – 03:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Wednesday: {
       id: 'wed-5',
@@ -389,7 +657,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL658',
       displaySub: 'SRP',
       timeRange: '02:30 PM – 03:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Thursday: {
       id: 'thu-5',
@@ -399,7 +667,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL661',
       displaySub: 'ASB',
       timeRange: '02:30 PM – 03:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Friday: {
       id: 'fri-5',
@@ -409,7 +677,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL660',
       displaySub: 'VSG',
       timeRange: '02:30 PM – 03:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Saturday: {
       id: 'sat-5-7',
@@ -420,8 +688,8 @@ const SCHEDULE_MATRIX = {
       displaySub: '02:30 PM – 05:30 PM',
       timeRange: '02:30 PM – 05:30 PM',
       duration: '3 Hours (Merged Block)',
-      rowSpan: 3
-    }
+      rowSpan: 3,
+    },
   },
   'slot-6': {
     Monday: {
@@ -432,7 +700,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL657',
       displaySub: 'VRP',
       timeRange: '03:30 PM – 04:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Tuesday: {
       id: 'tue-6',
@@ -442,7 +710,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL660',
       displaySub: 'VSG',
       timeRange: '03:30 PM – 04:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Wednesday: {
       id: 'wed-6',
@@ -452,7 +720,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL659',
       displaySub: 'ASB',
       timeRange: '03:30 PM – 04:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Thursday: {
       id: 'thu-6',
@@ -462,7 +730,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL659',
       displaySub: 'PSP',
       timeRange: '03:30 PM – 04:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Friday: {
       id: 'fri-6',
@@ -472,12 +740,12 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'MBL658',
       displaySub: 'SRP',
       timeRange: '03:30 PM – 04:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Saturday: {
       merged: true,
-      parentId: 'sat-5-7'
-    }
+      parentId: 'sat-5-7',
+    },
   },
   'slot-7': {
     Monday: {
@@ -488,7 +756,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'Free',
       displaySub: 'Self Study / Library',
       timeRange: '04:30 PM – 05:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Tuesday: {
       id: 'tue-7',
@@ -498,7 +766,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'Free',
       displaySub: 'Self Study / Library',
       timeRange: '04:30 PM – 05:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Wednesday: {
       id: 'wed-7',
@@ -508,7 +776,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'Free',
       displaySub: 'Self Study / Library',
       timeRange: '04:30 PM – 05:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Thursday: {
       id: 'thu-7',
@@ -518,7 +786,7 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'Financial Modeling',
       displaySub: 'VSS',
       timeRange: '04:30 PM – 05:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Friday: {
       id: 'fri-7',
@@ -528,13 +796,13 @@ const SCHEDULE_MATRIX = {
       displayTitle: 'Financial Modeling',
       displaySub: 'VSS',
       timeRange: '04:30 PM – 05:30 PM',
-      duration: '1 Hour'
+      duration: '1 Hour',
     },
     Saturday: {
       merged: true,
-      parentId: 'sat-5-7'
-    }
-  }
+      parentId: 'sat-5-7',
+    },
+  },
 };
 
 const FILTER_TYPES = [
@@ -543,7 +811,7 @@ const FILTER_TYPES = [
   { id: 'split', label: 'Electives / Parallel' },
   { id: 'modeling', label: 'Financial Modeling' },
   { id: 'guest', label: 'Guest Lectures' },
-  { id: 'project', label: 'Project Work' }
+  { id: 'project', label: 'Project Work' },
 ];
 
 // ============================================================================
@@ -551,11 +819,59 @@ const FILTER_TYPES = [
 // ============================================================================
 
 export default function App() {
+  // Smooth transition flag once Tailwind CSS CDN has loaded & parsed
+  const [stylesReady, setStylesReady] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return Boolean(window.tailwind || document.getElementById('tailwind-cdn'));
+  });
+
+  // Automatically inject Tailwind CSS Play CDN for blank StackBlitz templates
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    if (window.tailwind) {
+      setStylesReady(true);
+      return;
+    }
+
+    let script = document.getElementById('tailwind-cdn');
+    if (!script) {
+      script = document.createElement('script');
+      script.id = 'tailwind-cdn';
+      script.src = 'https://cdn.tailwindcss.com';
+      document.head.appendChild(script);
+    }
+
+    const handleLoad = () => {
+      // Allow a single animation frame for Tailwind Play CDN to compile DOM classes
+      requestAnimationFrame(() => {
+        setTimeout(() => setStylesReady(true), 60);
+      });
+    };
+
+    script.addEventListener('load', handleLoad);
+    // Safety fallback in case Tailwind is already compiled via PostCSS or cached
+    const fallbackTimer = setTimeout(() => setStylesReady(true), 600);
+
+    return () => {
+      script.removeEventListener('load', handleLoad);
+      clearTimeout(fallbackTimer);
+    };
+  }, []);
+
   // System date & current day detection
   const [now, setNow] = useState(() => new Date());
   const todayDayName = useMemo(() => {
     const dayIndex = now.getDay(); // 0 = Sunday, 1 = Monday ... 6 = Saturday
-    const map = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const map = [
+      'Sunday',
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+    ];
     return map[dayIndex];
   }, [now]);
 
@@ -568,7 +884,15 @@ export default function App() {
   const [selectedView, setSelectedView] = useState(() => {
     if (typeof window !== 'undefined' && window.innerWidth < 1024) {
       const dayIndex = new Date().getDay();
-      const map = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const map = [
+        'Sunday',
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+      ];
       const current = map[dayIndex];
       return DAYS.includes(current) ? current : 'Monday';
     }
@@ -618,7 +942,7 @@ export default function App() {
       weekday: 'long',
       month: 'short',
       day: 'numeric',
-      year: 'numeric'
+      year: 'numeric',
     });
   }, [now]);
 
@@ -647,7 +971,7 @@ export default function App() {
       splitCount,
       modelingCount,
       guestHours,
-      projectHours
+      projectHours,
     };
   }, []);
 
@@ -673,7 +997,9 @@ export default function App() {
         session.displayTitle,
         session.displaySub,
         ...(session.faculty || []),
-        ...(session.sessions ? session.sessions.map((s) => `${s.code} ${s.faculty}`) : [])
+        ...(session.sessions
+          ? session.sessions.map((s) => `${s.code} ${s.faculty}`)
+          : []),
       ]
         .filter(Boolean)
         .join(' ')
@@ -684,7 +1010,8 @@ export default function App() {
     return typeMatch && searchMatch;
   };
 
-  const hasActiveFilters = searchQuery.trim().length > 0 || activeTypeFilter !== 'all';
+  const hasActiveFilters =
+    searchQuery.trim().length > 0 || activeTypeFilter !== 'all';
 
   // Print Handler
   const handlePrint = () => {
@@ -729,10 +1056,13 @@ export default function App() {
 
       const opt = {
         margin: [0.3, 0.3, 0.3, 0.3],
-        filename: `MBA_Class_Timetable_${academicTerm.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
+        filename: `MBA_Class_Timetable_${academicTerm.replace(
+          /[^a-zA-Z0-9]/g,
+          '_'
+        )}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, logging: false },
-        jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' }
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' },
       };
 
       await window.html2pdf().set(opt).from(element).save();
@@ -751,12 +1081,21 @@ export default function App() {
     setActiveTypeFilter('all');
     setSelectedSession(null);
     if (timetableRef.current) {
-      timetableRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      timetableRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0B192C] selection:bg-teal-500/20 selection:text-teal-900">
+    <div
+      style={{
+        opacity: stylesReady ? 1 : 0,
+        transition: 'opacity 0.28s ease-out',
+      }}
+      className="min-h-screen bg-[#F8FAFC] text-[#0B192C] selection:bg-teal-500/20 selection:text-teal-900"
+    >
       {/* Embedded Custom CSS & Typography */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
@@ -775,6 +1114,7 @@ export default function App() {
           background-color: #F8FAFC;
           color: #0B192C;
           overflow-x: hidden;
+          margin: 0;
         }
 
         h1, h2, h3, h4, .font-heading {
@@ -907,7 +1247,7 @@ export default function App() {
             {/* Branding & Title */}
             <div className="flex items-center gap-3.5">
               <div className="relative flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0B192C] via-[#102542] to-[#0D9488] text-white shadow-md shadow-slate-900/15 shrink-0">
-                <Calendar className="w-5 h-5 text-teal-300" />
+                <CalendarIcon className="w-5 h-5 text-teal-300" />
                 <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-amber-400 border-2 border-white" />
               </div>
 
@@ -929,7 +1269,9 @@ export default function App() {
                         type="text"
                         value={academicTerm}
                         onChange={(e) => setAcademicTerm(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter' && setIsEditingTerm(false)}
+                        onKeyDown={(e) =>
+                          e.key === 'Enter' && setIsEditingTerm(false)
+                        }
                         className="text-xs font-medium text-slate-700 bg-slate-100 border border-teal-400 rounded px-2 py-0.5 focus:outline-none"
                         autoFocus
                       />
@@ -938,18 +1280,18 @@ export default function App() {
                         className="p-1 rounded bg-teal-600 text-white hover:bg-teal-700"
                         title="Save Term Label"
                       >
-                        <Check className="w-3 h-3" />
+                        <CheckIcon className="w-3 h-3" />
                       </button>
                     </div>
                   ) : (
                     <button
                       onClick={() => setIsEditingTerm(true)}
-                      className="group inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-teal-700 transition-colors"
+                      className="group inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-teal-700 transition-colors cursor-pointer"
                       title="Click to customize Academic Year / Semester"
                     >
-                      <GraduationCap className="w-3.5 h-3.5 text-amber-600" />
+                      <GraduationCapIcon className="w-3.5 h-3.5 text-amber-600" />
                       <span>{academicTerm}</span>
-                      <Edit3 className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-slate-400" />
+                      <EditIcon className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-slate-400" />
                     </button>
                   )}
                 </div>
@@ -960,7 +1302,7 @@ export default function App() {
             <div className="flex items-center gap-2 sm:gap-3">
               {/* Current System Date Pill */}
               <div className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/90 border border-slate-200/80 text-xs font-medium text-slate-700">
-                <Clock className="w-3.5 h-3.5 text-teal-600" />
+                <ClockIcon className="w-3.5 h-3.5 text-teal-600" />
                 <span>{formattedDate}</span>
                 {DAYS.includes(todayDayName) && (
                   <span className="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold text-[10px]">
@@ -971,10 +1313,10 @@ export default function App() {
 
               <button
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-xs transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-sm transition-all cursor-pointer"
                 title="Print Weekly Timetable"
               >
-                <Printer className="w-4 h-4 text-slate-600" />
+                <PrinterIcon className="w-4 h-4 text-slate-600" />
                 <span className="hidden sm:inline">Print</span>
               </button>
 
@@ -984,7 +1326,7 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#0B192C] to-[#0D9488] hover:opacity-95 shadow-sm shadow-teal-900/15 transition-all cursor-pointer disabled:opacity-60"
                 title="Download Timetable as PDF"
               >
-                <Download className="w-4 h-4 text-teal-200" />
+                <DownloadIcon className="w-4 h-4 text-teal-200" />
                 <span>{isExportingPdf ? 'Exporting...' : 'Download PDF'}</span>
               </button>
             </div>
@@ -1020,8 +1362,9 @@ export default function App() {
               </h2>
 
               <p className="mt-2.5 text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
-                Stay ahead of your classes, lectures and academic activities. Explore core modules,
-                parallel specialization tracks, financial modeling workshops, and Saturday sessions.
+                Stay ahead of your classes, lectures and academic activities.
+                Explore core modules, parallel specialization tracks, financial
+                modeling workshops, and Saturday sessions.
               </p>
             </div>
 
@@ -1032,13 +1375,15 @@ export default function App() {
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                     Active Day
                   </span>
-                  <Sun className="w-4 h-4 text-amber-300" />
+                  <SunIcon className="w-4 h-4 text-amber-300" />
                 </div>
                 <p className="font-heading text-base sm:text-lg font-bold text-white">
                   {DAYS.includes(todayDayName) ? todayDayName : 'Sunday'}
                 </p>
                 <p className="text-[11px] text-slate-400 mt-0.5">
-                  {DAYS.includes(todayDayName) ? 'Highlighted below' : 'Classes resume Mon'}
+                  {DAYS.includes(todayDayName)
+                    ? 'Highlighted below'
+                    : 'Classes resume Mon'}
                 </p>
               </div>
 
@@ -1047,12 +1392,14 @@ export default function App() {
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                     Weekly Slots
                   </span>
-                  <BookOpen className="w-4 h-4 text-teal-300" />
+                  <BookOpenIcon className="w-4 h-4 text-teal-300" />
                 </div>
                 <p className="font-heading text-base sm:text-lg font-bold text-white">
                   {stats.totalLectureSlots} Sessions
                 </p>
-                <p className="text-[11px] text-slate-400 mt-0.5">Mon – Fri Lectures</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  Mon – Fri Lectures
+                </p>
               </div>
 
               <div className="glass-card-dark rounded-2xl px-4 py-3">
@@ -1060,12 +1407,14 @@ export default function App() {
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                     Guest Series
                   </span>
-                  <Award className="w-4 h-4 text-amber-300" />
+                  <AwardIcon className="w-4 h-4 text-amber-300" />
                 </div>
                 <p className="font-heading text-base sm:text-lg font-bold text-white">
                   {stats.guestHours} Hours
                 </p>
-                <p className="text-[11px] text-slate-400 mt-0.5">Sat Morning Blocks</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  Sat Morning Blocks
+                </p>
               </div>
 
               <div className="glass-card-dark rounded-2xl px-4 py-3">
@@ -1073,12 +1422,14 @@ export default function App() {
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                     Project Work
                   </span>
-                  <Briefcase className="w-4 h-4 text-emerald-300" />
+                  <BriefcaseIcon className="w-4 h-4 text-emerald-300" />
                 </div>
                 <p className="font-heading text-base sm:text-lg font-bold text-white">
                   {stats.projectHours} Hours
                 </p>
-                <p className="text-[11px] text-slate-400 mt-0.5">Sat 02:30 – 05:30 PM</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  Sat 02:30 – 05:30 PM
+                </p>
               </div>
             </div>
           </div>
@@ -1090,7 +1441,7 @@ export default function App() {
          ==================================================================== */}
       <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         {/* Interactive Controls Bar */}
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-3.5 sm:p-4 space-y-3.5 no-print">
+        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-4 space-y-3.5 no-print">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
             {/* Day / Weekly View Switcher */}
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
@@ -1102,7 +1453,7 @@ export default function App() {
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'
                 }`}
               >
-                <Calendar className="w-3.5 h-3.5 text-teal-400" />
+                <CalendarIcon className="w-3.5 h-3.5 text-teal-400" />
                 <span>Weekly View</span>
               </button>
 
@@ -1126,7 +1477,7 @@ export default function App() {
                     <span>{isMobile ? SHORT_DAYS[day] : day}</span>
                     {isToday && (
                       <span
-                        className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold uppercase tracking-wide ${
+                        className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${
                           isSelected
                             ? 'bg-white/20 text-white'
                             : 'bg-amber-500 text-white'
@@ -1142,7 +1493,7 @@ export default function App() {
 
             {/* Real-Time Search Bar */}
             <div className="relative w-full lg:w-80 xl:w-96">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <SearchIcon className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
@@ -1156,7 +1507,7 @@ export default function App() {
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60"
                   title="Clear search"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <XIcon className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
@@ -1166,7 +1517,7 @@ export default function App() {
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-slate-100">
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400 mr-1 shrink-0">
-                <Filter className="w-3.5 h-3.5" />
+                <FilterIcon className="w-3.5 h-3.5" />
                 Filter:
               </span>
               {FILTER_TYPES.map((filter) => {
@@ -1194,7 +1545,7 @@ export default function App() {
                   }}
                   className="ml-1 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 transition-colors shrink-0 cursor-pointer"
                 >
-                  <X className="w-3 h-3" />
+                  <XIcon className="w-3 h-3" />
                   Reset
                 </button>
               )}
@@ -1203,19 +1554,19 @@ export default function App() {
             {/* Compact Color Coding Legend */}
             <div className="hidden xl:flex items-center gap-4 text-[11px] font-medium text-slate-500">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-[#0B192C]" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#0B192C]" />
                 Core Lecture
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-teal-600" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-teal-600" />
                 Parallel / Elective
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-amber-500" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-amber-500" />
                 Guest / Financial Modeling
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-indigo-600" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-indigo-600" />
                 Project Work
               </span>
             </div>
@@ -1237,7 +1588,8 @@ export default function App() {
                   MBA CLASS TIMETABLE — {academicTerm}
                 </h1>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Weekly Academic Schedule (Monday – Saturday | 09:40 AM – 05:30 PM)
+                  Weekly Academic Schedule (Monday – Saturday | 09:40 AM – 05:30
+                  PM)
                 </p>
               </div>
               <div className="text-right text-xs text-slate-500">
@@ -1270,7 +1622,7 @@ export default function App() {
                   <tr className="bg-[#0B192C] text-white">
                     <th className="w-[155px] py-4 px-4 text-left border-r border-white/10">
                       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-300">
-                        <Clock className="w-3.5 h-3.5" />
+                        <ClockIcon className="w-3.5 h-3.5" />
                         <span>Time Slot</span>
                       </div>
                     </th>
@@ -1290,7 +1642,7 @@ export default function App() {
                               {day}
                             </span>
                             {isToday && (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-[#0B192C] shadow-xs">
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-[#0B192C] shadow-sm">
                                 Today
                               </span>
                             )}
@@ -1316,8 +1668,8 @@ export default function App() {
                             </div>
                           </td>
                           <td colSpan={6} className="py-2.5 px-4 text-center">
-                            <div className="inline-flex items-center justify-center gap-2 px-4 py-1 rounded-full bg-white/90 border border-slate-200/90 shadow-2xs">
-                              <Coffee className="w-3.5 h-3.5 text-amber-600" />
+                            <div className="inline-flex items-center justify-center gap-2 px-4 py-1 rounded-full bg-white/90 border border-slate-200/90 shadow-sm">
+                              <CoffeeIcon className="w-3.5 h-3.5 text-amber-600" />
                               <span className="font-heading text-xs font-bold uppercase tracking-wider text-slate-700">
                                 {slot.title}
                               </span>
@@ -1343,7 +1695,8 @@ export default function App() {
                             {slot.shortLabel}
                           </div>
                           <div className="text-[10px] text-slate-400 mt-0.5">
-                            {slot.label.includes('AM') && slot.label.includes('PM')
+                            {slot.label.includes('AM') &&
+                            slot.label.includes('PM')
                               ? 'Midday'
                               : slot.label.endsWith('AM')
                               ? 'Morning'
@@ -1380,7 +1733,7 @@ export default function App() {
                                   setSelectedSession({
                                     ...cell,
                                     day,
-                                    slotLabel: cell.timeRange || slot.label
+                                    slotLabel: cell.timeRange || slot.label,
                                   })
                                 }
                               />
@@ -1403,34 +1756,41 @@ export default function App() {
           {/* 1. Weekly Academic Overview + Reminders (Left 5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
             {/* Weekly Overview Card */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-navy-900 bg-[#0B192C] text-teal-300 flex items-center justify-center">
-                    <TrendingUp className="w-4 h-4" />
+                  <div className="w-8 h-8 rounded-xl bg-[#0B192C] text-teal-300 flex items-center justify-center">
+                    <TrendingUpIcon className="w-4 h-4" />
                   </div>
                   <div>
                     <h3 className="font-heading text-sm font-bold text-[#0B192C]">
                       Weekly Academic Overview
                     </h3>
-                    <p className="text-xs text-slate-500">Structured workload distribution</p>
+                    <p className="text-xs text-slate-500">
+                      Structured workload distribution
+                    </p>
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                  <div className="text-xs font-medium text-slate-500">Total Lecture Slots</div>
+                  <div className="text-xs font-medium text-slate-500">
+                    Total Lecture Slots
+                  </div>
                   <div className="font-heading text-2xl font-extrabold text-[#0B192C] mt-1">
                     {stats.totalLectureSlots}
                   </div>
                   <div className="text-[11px] text-teal-700 font-medium mt-0.5">
-                    {stats.regularCount} Core • {stats.splitCount} Parallel • {stats.modelingCount} Lab
+                    {stats.regularCount} Core • {stats.splitCount} Parallel •{' '}
+                    {stats.modelingCount} Lab
                   </div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-teal-50/60 border border-teal-200/70">
-                  <div className="text-xs font-medium text-teal-800">Parallel Tracks</div>
+                  <div className="text-xs font-medium text-teal-800">
+                    Parallel Tracks
+                  </div>
                   <div className="font-heading text-2xl font-extrabold text-teal-900 mt-1">
                     {stats.splitCount}
                   </div>
@@ -1440,7 +1800,9 @@ export default function App() {
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
-                  <div className="text-xs font-medium text-amber-900">Guest Lectures</div>
+                  <div className="text-xs font-medium text-amber-900">
+                    Guest Lectures
+                  </div>
                   <div className="font-heading text-2xl font-extrabold text-amber-800 mt-1">
                     {stats.guestHours} Hrs
                   </div>
@@ -1450,7 +1812,9 @@ export default function App() {
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80">
-                  <div className="text-xs font-medium text-indigo-900">Project Work</div>
+                  <div className="text-xs font-medium text-indigo-900">
+                    Project Work
+                  </div>
                   <div className="font-heading text-2xl font-extrabold text-indigo-900 mt-1">
                     {stats.projectHours} Hrs
                   </div>
@@ -1462,46 +1826,63 @@ export default function App() {
             </div>
 
             {/* Academic Reminders & Guidelines */}
-            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
               <div className="flex items-center gap-2.5 mb-3.5">
                 <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                  <Bell className="w-4 h-4" />
+                  <BellIcon className="w-4 h-4" />
                 </div>
                 <div>
                   <h3 className="font-heading text-sm font-bold text-[#0B192C]">
                     Academic Schedule Notes
                   </h3>
-                  <p className="text-xs text-slate-500">Key timings & weekly advisories</p>
+                  <p className="text-xs text-slate-500">
+                    Key timings & weekly advisories
+                  </p>
                 </div>
               </div>
 
               <ul className="space-y-2.5 text-xs text-slate-600">
                 <li className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/90 border border-slate-100">
-                  <Coffee className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                  <CoffeeIcon className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-slate-800">Daily Recess Windows:</strong> Short Recess runs{' '}
-                    <span className="font-semibold text-slate-800">11:40 – 11:50 AM</span> and Long
-                    Recess runs{' '}
-                    <span className="font-semibold text-slate-800">01:50 – 02:30 PM</span> across all
-                    six days.
+                    <strong className="text-slate-800">
+                      Daily Recess Windows:
+                    </strong>{' '}
+                    Short Recess runs{' '}
+                    <span className="font-semibold text-slate-800">
+                      11:40 – 11:50 AM
+                    </span>{' '}
+                    and Long Recess runs{' '}
+                    <span className="font-semibold text-slate-800">
+                      01:50 – 02:30 PM
+                    </span>{' '}
+                    across all six days.
                   </span>
                 </li>
 
                 <li className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/90 border border-slate-100">
-                  <Sparkles className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                  <SparklesIcon className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-slate-800">Financial Modeling / VSS:</strong> Scheduled
-                    on <span className="font-semibold text-slate-800">Thursday & Friday</span> during
-                    the 04:30 – 05:30 PM slot.
+                    <strong className="text-slate-800">
+                      Financial Modeling / VSS:
+                    </strong>{' '}
+                    Scheduled on{' '}
+                    <span className="font-semibold text-slate-800">
+                      Thursday & Friday
+                    </span>{' '}
+                    during the 04:30 – 05:30 PM slot.
                   </span>
                 </li>
 
                 <li className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/90 border border-slate-100">
-                  <Award className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                  <AwardIcon className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-slate-800">Saturday Immersion:</strong> Two consecutive
-                    2-hour Guest Lecture blocks (09:40 AM – 01:50 PM) followed by a 3-hour Project
-                    Work block (02:30 – 05:30 PM).
+                    <strong className="text-slate-800">
+                      Saturday Immersion:
+                    </strong>{' '}
+                    Two consecutive 2-hour Guest Lecture blocks (09:40 AM –
+                    01:50 PM) followed by a 3-hour Project Work block (02:30 –
+                    05:30 PM).
                   </span>
                 </li>
               </ul>
@@ -1509,19 +1890,20 @@ export default function App() {
           </div>
 
           {/* 2. Interactive Faculty & Subject Directory Legend (Right 7 Cols) */}
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-700 border border-teal-200/80 flex items-center justify-center">
-                    <Users className="w-4 h-4" />
+                    <UsersIcon className="w-4 h-4" />
                   </div>
                   <div>
                     <h3 className="font-heading text-sm font-bold text-[#0B192C]">
                       Faculty Abbreviations & Course Codes
                     </h3>
                     <p className="text-xs text-slate-500">
-                      Click any faculty code or subject badge to highlight sessions in the timetable
+                      Click any faculty code or subject badge to highlight
+                      sessions in the timetable
                     </p>
                   </div>
                 </div>
@@ -1547,10 +1929,12 @@ export default function App() {
                     return (
                       <button
                         key={fac.code}
-                        onClick={() => applyQuickFilter(isSelected ? '' : fac.code)}
+                        onClick={() =>
+                          applyQuickFilter(isSelected ? '' : fac.code)
+                        }
                         className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-[#0B192C] text-white border-[#0B192C] shadow-xs'
+                            ? 'bg-[#0B192C] text-white border-[#0B192C] shadow-sm'
                             : 'bg-slate-50/80 hover:bg-teal-50/60 border-slate-200/80 hover:border-teal-300'
                         }`}
                       >
@@ -1562,7 +1946,7 @@ export default function App() {
                           >
                             {fac.code}
                           </span>
-                          <ChevronRight
+                          <ChevronRightIcon
                             className={`w-3 h-3 ${
                               isSelected ? 'text-teal-300' : 'text-slate-400'
                             }`}
@@ -1593,10 +1977,12 @@ export default function App() {
                     return (
                       <button
                         key={subj.code}
-                        onClick={() => applyQuickFilter(isSelected ? '' : subj.code)}
+                        onClick={() =>
+                          applyQuickFilter(isSelected ? '' : subj.code)
+                        }
                         className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-teal-600 text-white border-teal-600 shadow-xs'
+                            ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
                             : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200/90'
                         }`}
                       >
@@ -1630,7 +2016,7 @@ export default function App() {
          ==================================================================== */}
       {selectedSession && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-fadeIn no-print"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm no-print"
           onClick={() => setSelectedSession(null)}
         >
           <div
@@ -1644,7 +2030,7 @@ export default function App() {
                 className="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
-                <X className="w-4 h-4" />
+                <XIcon className="w-4 h-4" />
               </button>
 
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-teal-200 text-[11px] font-semibold uppercase tracking-wider mb-2">
@@ -1692,7 +2078,9 @@ export default function App() {
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="text-[11px] text-slate-500">Faculty</div>
+                        <div className="text-[11px] text-slate-500">
+                          Faculty
+                        </div>
                         <span className="inline-block px-2.5 py-1 rounded-lg bg-[#0B192C] text-white text-xs font-bold">
                           {sub.faculty}
                         </span>
@@ -1703,13 +2091,17 @@ export default function App() {
               ) : (
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                    <div className="text-[11px] font-medium text-slate-500">Subject / Activity</div>
+                    <div className="text-[11px] font-medium text-slate-500">
+                      Subject / Activity
+                    </div>
                     <div className="font-heading text-sm font-bold text-[#0B192C] mt-0.5">
                       {selectedSession.code}
                     </div>
                   </div>
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                    <div className="text-[11px] font-medium text-slate-500">Faculty / Lead</div>
+                    <div className="text-[11px] font-medium text-slate-500">
+                      Faculty / Lead
+                    </div>
                     <div className="font-heading text-sm font-bold text-teal-700 mt-0.5">
                       {selectedSession.faculty?.length
                         ? selectedSession.faculty.join(', ')
@@ -1721,13 +2113,17 @@ export default function App() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                  <div className="text-[11px] font-medium text-slate-500">Day & Timing</div>
+                  <div className="text-[11px] font-medium text-slate-500">
+                    Day & Timing
+                  </div>
                   <div className="text-xs font-bold text-slate-800 mt-0.5">
                     {selectedSession.day}, {selectedSession.slotLabel}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                  <div className="text-[11px] font-medium text-slate-500">Duration</div>
+                  <div className="text-[11px] font-medium text-slate-500">
+                    Duration
+                  </div>
                   <div className="text-xs font-bold text-slate-800 mt-0.5">
                     {selectedSession.duration || '1 Hour'}
                   </div>
@@ -1735,34 +2131,35 @@ export default function App() {
               </div>
 
               {/* Quick Filter Actions */}
-              {selectedSession.faculty?.length > 0 && selectedSession.type !== 'free' && (
-                <div className="pt-2 border-t border-slate-100">
-                  <div className="text-[11px] font-semibold text-slate-400 mb-2">
-                    Quick Schedule Highlight
+              {selectedSession.faculty?.length > 0 &&
+                selectedSession.type !== 'free' && (
+                  <div className="pt-2 border-t border-slate-100">
+                    <div className="text-[11px] font-semibold text-slate-400 mb-2">
+                      Quick Schedule Highlight
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedSession.faculty.map((fac) => (
+                        <button
+                          key={fac}
+                          onClick={() => applyQuickFilter(fac)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 hover:bg-teal-100 border border-teal-200 transition-colors cursor-pointer"
+                        >
+                          <SearchIcon className="w-3 h-3" />
+                          <span>All {fac} Classes</span>
+                        </button>
+                      ))}
+                      {selectedSession.type === 'regular' && (
+                        <button
+                          onClick={() => applyQuickFilter(selectedSession.code)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition-colors cursor-pointer"
+                        >
+                          <BookOpenIcon className="w-3 h-3" />
+                          <span>All {selectedSession.code} Slots</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedSession.faculty.map((fac) => (
-                      <button
-                        key={fac}
-                        onClick={() => applyQuickFilter(fac)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 hover:bg-teal-100 border border-teal-200 transition-colors cursor-pointer"
-                      >
-                        <Search className="w-3 h-3" />
-                        <span>All {fac} Classes</span>
-                      </button>
-                    ))}
-                    {selectedSession.type === 'regular' && (
-                      <button
-                        onClick={() => applyQuickFilter(selectedSession.code)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition-colors cursor-pointer"
-                      >
-                        <BookOpen className="w-3 h-3" />
-                        <span>All {selectedSession.code} Slots</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              )}
+                )}
             </div>
           </div>
         </div>
@@ -1773,7 +2170,7 @@ export default function App() {
          ==================================================================== */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#0B192C] text-white text-xs sm:text-sm font-medium shadow-xl border border-white/10 no-print">
-          <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
+          <CheckCircleIcon className="w-4 h-4 text-teal-400 shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -1790,7 +2187,13 @@ export default function App() {
  * Visually differentiates regular lectures, parallel split tracks, guest lectures,
  * project work, financial modeling, and free periods.
  */
-function TimetableCellCard({ session, isToday, isMatched, hasActiveFilters, onClick }) {
+function TimetableCellCard({
+  session,
+  isToday,
+  isMatched,
+  hasActiveFilters,
+  onClick,
+}) {
   if (!session) return null;
 
   const dimClass =
@@ -1808,7 +2211,7 @@ function TimetableCellCard({ session, isToday, isMatched, hasActiveFilters, onCl
         className={`session-card w-full h-full min-h-[76px] rounded-xl border border-dashed border-slate-300/90 bg-slate-50/70 hover:bg-slate-100/80 px-3 py-2.5 flex flex-col items-center justify-center text-center cursor-pointer ${dimClass}`}
       >
         <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400">
-          <Sparkles className="w-3 h-3 text-slate-400" />
+          <SparklesIcon className="w-3 h-3 text-slate-400" />
           <span>Free</span>
         </span>
         <span className="text-[10px] text-slate-400 mt-0.5">Self Study</span>
@@ -1825,7 +2228,7 @@ function TimetableCellCard({ session, isToday, isMatched, hasActiveFilters, onCl
       >
         <div className="flex items-center justify-between gap-1">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500 text-white text-[10px] font-bold uppercase tracking-wider">
-            <Award className="w-3 h-3" />
+            <AwardIcon className="w-3 h-3" />
             <span>Merged • 2 Hrs</span>
           </span>
         </div>
@@ -1840,7 +2243,7 @@ function TimetableCellCard({ session, isToday, isMatched, hasActiveFilters, onCl
         </div>
 
         <div className="text-[10px] font-medium text-amber-700 flex items-center gap-1">
-          <Info className="w-3 h-3" />
+          <InfoIcon className="w-3 h-3" />
           <span>Industry Session</span>
         </div>
       </button>
@@ -1856,7 +2259,7 @@ function TimetableCellCard({ session, isToday, isMatched, hasActiveFilters, onCl
       >
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-teal-400/20 text-teal-200 border border-teal-400/30 text-[10px] font-bold uppercase tracking-wider">
-            <Briefcase className="w-3 h-3" />
+            <BriefcaseIcon className="w-3 h-3" />
             <span>Merged • 3 Hrs</span>
           </span>
         </div>
@@ -1865,7 +2268,9 @@ function TimetableCellCard({ session, isToday, isMatched, hasActiveFilters, onCl
           <div className="font-heading text-base font-extrabold text-white leading-snug">
             Project Work
           </div>
-          <div className="text-xs font-medium text-teal-200 mt-1">{session.displaySub}</div>
+          <div className="text-xs font-medium text-teal-200 mt-1">
+            {session.displaySub}
+          </div>
         </div>
 
         <div className="text-[10px] text-slate-300 border-t border-white/10 pt-2">
@@ -1917,7 +2322,7 @@ function TimetableCellCard({ session, isToday, isMatched, hasActiveFilters, onCl
               <span className="font-heading text-[11px] font-extrabold text-[#0B192C] tracking-tight">
                 {item.code}
               </span>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-teal-700 text-white">
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-700 text-white">
                 {item.faculty}
               </span>
             </div>
@@ -1933,7 +2338,7 @@ function TimetableCellCard({ session, isToday, isMatched, hasActiveFilters, onCl
       onClick={onClick}
       className={`session-card w-full h-full min-h-[76px] rounded-xl border px-3 py-2.5 flex flex-col justify-between text-left cursor-pointer ${
         isToday
-          ? 'bg-white border-amber-300/90 hover:border-teal-500 shadow-2xs'
+          ? 'bg-white border-amber-300/90 hover:border-teal-500 shadow-sm'
           : 'bg-white border-slate-200/90 hover:border-[#0B192C]/40'
       } ${dimClass}`}
     >
@@ -1964,7 +2369,7 @@ function SingleDayScheduleView({
   isSessionMatched,
   hasActiveFilters,
   onSelectSession,
-  onSwitchToWeekly
+  onSwitchToWeekly,
 }) {
   return (
     <div className="p-4 sm:p-6 space-y-4">
@@ -2003,7 +2408,7 @@ function SingleDayScheduleView({
           onClick={onSwitchToWeekly}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition-colors cursor-pointer"
         >
-          <Layers className="w-3.5 h-3.5 text-teal-600" />
+          <LayersIcon className="w-3.5 h-3.5 text-teal-600" />
           <span>Full Weekly Grid</span>
         </button>
       </div>
@@ -2019,7 +2424,7 @@ function SingleDayScheduleView({
                 className="recess-strip rounded-2xl border border-slate-200/90 px-4 py-3 flex flex-wrap items-center justify-between gap-2"
               >
                 <div className="flex items-center gap-2">
-                  <Coffee className="w-4 h-4 text-amber-600" />
+                  <CoffeeIcon className="w-4 h-4 text-amber-600" />
                   <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-slate-700">
                     {slot.title}
                   </span>
@@ -2070,19 +2475,23 @@ function SingleDayScheduleView({
                       : 'bg-slate-100 text-slate-700'
                   }`}
                 >
-                  <Clock className="w-4 h-4" />
+                  <ClockIcon className="w-4 h-4" />
                 </div>
                 <div>
                   <div
                     className={`text-xs font-bold ${
-                      session.type === 'project' ? 'text-white' : 'text-[#0B192C]'
+                      session.type === 'project'
+                        ? 'text-white'
+                        : 'text-[#0B192C]'
                     }`}
                   >
                     {session.timeRange || slot.label}
                   </div>
                   <div
                     className={`text-[11px] ${
-                      session.type === 'project' ? 'text-teal-200' : 'text-slate-500'
+                      session.type === 'project'
+                        ? 'text-teal-200'
+                        : 'text-slate-500'
                     }`}
                   >
                     {session.duration || '1 Hour'}
@@ -2097,7 +2506,7 @@ function SingleDayScheduleView({
                     {session.sessions.map((sub, i) => (
                       <div
                         key={i}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-teal-200 shadow-2xs"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-teal-200 shadow-sm"
                       >
                         <span className="font-heading text-xs font-extrabold text-[#0B192C]">
                           {sub.code}
@@ -2130,7 +2539,8 @@ function SingleDayScheduleView({
                               : 'text-slate-500'
                           }`}
                         >
-                          {session.type === 'regular' || session.type === 'modeling'
+                          {session.type === 'regular' ||
+                          session.type === 'modeling'
                             ? `Faculty: ${session.displaySub}`
                             : session.displaySub}
                         </div>
@@ -2139,11 +2549,13 @@ function SingleDayScheduleView({
 
                     <span
                       className={`inline-flex items-center gap-1 text-xs font-semibold ${
-                        session.type === 'project' ? 'text-teal-300' : 'text-teal-700'
+                        session.type === 'project'
+                          ? 'text-teal-300'
+                          : 'text-teal-700'
                       }`}
                     >
                       <span>Details</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
+                      <ChevronRightIcon className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 )}
